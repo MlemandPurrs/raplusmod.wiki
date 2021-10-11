@@ -3,28 +3,28 @@
 - Normalized animation speed on all buildings. 
 - All structures have an death sequence now that plays when they get destroyed.
 - All base Buildings, most Defenses and Superweapons leave behind an building husk when destroyed.
-The building husk always has 20k HP and burns for 200 Dmg a tick until it perishes. Building husks cannot be restored, only removed.
+The building husk always has 200 HP and burns for 8 Dmg a tick until it perishes. Building husks cannot be restored, only removed.
 - Removed the bib infront of several buildings: Construction Yard, Power Plant, Advanced Power Plant, Tech Centers, Helipad. This change ensures they can be properly walled in.
 - All Support Powers charging pause when on low-power.
 - Added seperate queue for France's Fake Structures.
 - Expanded the Fake structure roster to include all base buildings. Fake structures now follow the building tech-tree. Some of them require an real version of them first being built and present in order the Fake to become available for building.
 - Fake structures are built consistent at 1/4 price of real.
-- On many structures expanded tooltip to include hint about Spy Infiltration.
+- On many structures expanded tooltip to include hint about Spy or Saboteur Infiltration.
 - Structures can be EMP'ed, resulting in pause of production, power outage (if it was an power plant), or its armament getting paused (if it was an Defense)
-- Mine and Gem Mine: to get Antfestation to work, had to turn them ground-passable. As an side-effect this resulted in their minimap color not displaying. 
-update: To get them targetable for Eco Sabotage power, had to restore their impassable footprint, at the same time was needed them to be impassable for Antfestation in order to function. Reached a compromise of expanding their size by one cell below that is set to passable for the Giant Ant to spawn there. As an side effect one Ore or Gem patch that was placed right below the Mines will be missing, causing that to be an empty cell.
 
 ### Construction Yard
-- Provides 30 Power.
+- Provides 50 Power.
 - Armor type changed to Concrete from Wood. 
 
 ### Barracks
 - Can be built right-away, doesnt require Powerplant.
 - Projects an aura of healing with radius 2c256. Infantry within this radius will self-heal, similar to Hospital enabled regeneration.
 - Constructing an Barracks gives 2 free Rifle Infantry units.
+- Selling the Barracks yields only 300$
 
 ### Kennel
-- Made available for both Allies and Soviet.
+- Has been set to disabled.
+- Continues to exist a summon for one of the Soviets.
 
 ### Refinery
 - Can be built right-away, doesnt require Powerplant.
@@ -37,16 +37,16 @@ update: To get them targetable for Eco Sabotage power, had to restore their impa
 
 ### War Factory
 - Second exit cell added so that its production cant be blocked with one vehicle.
-- Can be powered down to consume Power. 
+- Can be powered down to preserve Power. 
 
 ### Service Depot
 - Cost to 800 from 1200.
-- Can be powered down to consume Power.
+- Can be powered down to preserve Power.
 - On most Soviet countries selectable, an extra support power of that Nation gets provided by Service Depot, mostly in combination with another structure as prerequisite. 
 
 ### Radar Dome
 - Cost reduced to 1000 from 1800.
-- On Soviets, Spy Plane support power is stored and charged by the Radar Dome, instead of Airfield 
+- On Soviets, Spy Plane support power is stored and charged by the Radar Dome, instead of Airfield.
 - On most Allied countries selectable, an extra support power of that Nation gets provided by Radar Dome, mostly in combination with another structure as prerequisite. 
 
 ### Tech Centers
@@ -55,52 +55,44 @@ update: To get them targetable for Eco Sabotage power, had to restore their impa
 - The Tech Center can be infiltrated by an Spy/Saboteur to unlock production of your country's tech unit.
 
 ### Airfield
-- Made one of the right corner cells ground passable in order to allow Passengers board Cossack Planes.
-- Capturing an Airfield as Allied grants you the ability to build Spitfire and Tornado planes. For now they are clones of their soviet counterparts.
-- Airfield recharges only Paratroopers anymore. 
+- Made available for both Allies and Soviet.
+- Airfield recharges Paratroopers support power and acts as prerequisite for other country specific support powers. 
 
 ### Helipad
 - Made the two front cells ground passable after cutting bib.
-- Capturing an Helipad as Soviet grants you the ability to build Hind and Mi-2 Scout helicopters.
-- Added Paratroopers for Allied too, gets charged on the Helipad. 
+- Made available for both Allies and Soviets.
 
 ### Shipyard and Sub Pen
 - Cost set to 750 for both.
 - Grants Sonar Pulse power on its own, no longer can be infiltrated.
-- Submarine detection reduced to 5c from 10c. 
+- Submarine detection reduced to 7c512 from 10c. 
 
 ## Defenses
 - All walls changed to have Concrete armor type(exception: Wooden Fence)
 - Added buildable Gates.
 - All defenses yield no Infantry when sold.
-- Stealth detection radius fixed to 3c0 for all Defenses. 
+- Stealth detection radius fixed to 3c768 for all Defenses. 
+- Anti-Air defenses also use Ammo mechanic.
 
 ### Pillbox
-- Made available for both Allied and Soviet.
-- Added hint about default Rifle Infantry in it.
-- Cost to 500 with sell-value of 400.
-- Detects Stealth only when manned.
+- No longer requires to be garrisoned by Infantry to function.
+- Acts like classic Infantry defense with MG.
 
 ### Camo Pillbox
-- At default an Rocket Solder is in it.
-- Cost to 800 with sell-value of 650.
-- Detects Stealth only when manned. 
+- No longer requires to be garrisoned by Infantry to function.
+- Given a Sniper rifle.
 
 ### Flame Turret
 - Flame Tower renamed to Flame Turret.
-- Now has 2 different armaments. Uses an TD-style flamespray at close range and the Fireball launcher at distance. Reduced number of Fireballs per salvo to 1 from 2. 
-
-### Guard Tower (NEW)
-- Added as unique defense for Turkey. Requires Tech Center to be built. Cost 1000.
-- Specialised anti-infantry defense structure. Shoots Sniper rifle. 
+- Now has 2 different armaments. Uses an Tiberium Dawn-style flamespray at close range and the Fireball launcher at distance.
 
 ### Gun Turret
 - Turret renamed to Gun Turret.
 - Cost to 700 from 800. 
 
 ### Grand Turret (NEW)
-- Added as unique defense for Greece. Requires Tech Center to be built. Cost 1500.
 - Triple-barreled Artillery base defense. 
+- Requires Tech Center to be built. Cost 1500.
 
 ### AA Gun
 - Tweaked its weapon to miss every once in a while. 
@@ -117,33 +109,73 @@ update: To get them targetable for Eco Sabotage power, had to restore their impa
 ## Tech Structures 
 
 - Tech structures leave behind an husk when destroyed. 
-- NYI: They will able to restore themselves over time when destroyed, becoming available again.
-- Bio Lab tech structure changed into Nuclear Reactor. Provides 300 Power.
+- Husk of Tech structures can be restored after laying dormant for a while.
+
 - Appearance of Forward Command structure changed to become faction neutral, it no longer features the soviet symbol above the entrance. 
+
+### Hospital
+- In addition provides the 'Field Aid' support power.
+
+### Nuclear Reactor
+- Bio Lab tech structure changed into Nuclear Reactor.
+- Provides 300 Power. 
+- Explodes nuclear on death.
+- Provides the 'Overcharge' support power.
+
+### Academy (NEW)
+- When captured provides Veterancy for entire Arsenal.
+
+### Bank (NEW)
+- When captured and garrisoned with Engineers provides steady stream of income.
+
+### Civilian Power Plant (NEW)
+- Provides +100 Power when captured.
+
+### Civilian Air Field (NEW)
+- Charges basic Paratroopers and can resupply one Airplane.
+
+### Machine Shop (NEW)
+- Stores and recharges the 'Field Repair' support power.
 
 ## Infantry 
 
 - Shrinked all Infantry to Tiberian Dawn size.
-- Passenger Pip Color now depends on tech tier of Infantry, green for low, yellow for medium, red for high tier, exception is unarmed infantry, those appear blue.
+- Passenger Pip Color now depends on tech tier of Infantry, green for low, yellow for medium, red for high tier, exception is unarmed infantry, those appear blue. Civilians are grey.
 - Made each civilian use their own appearance. 
+- All combat Infantry have been given Armor types Flak or Kevlar. Kevlar is more resistant to bullet weaponry, Flak against explosives instead.
 
 ### Rocket Soldier
-- Adjusted tooltip to hint about not able to use AA weaponry when in Pillboxes.
 - Added 1 ammo to link its AA and AG weaponry. what this means is that it cant bypass reload to fire both types of rockets at once. 
 
 ### Engineer
-- Changed to classic RA method of building capture for player owned buildings. 
+- Changed to classic Red Alert method of building capture for player owned buildings. 
+- A tickbox lobby option provided for Multi-Engineers(multiple Engineers required for capturing a Structure), default: on
 
 ### Medic and Mechanic
-- Range of heal or repair reduced to 2c from 4c 
+- Range of heal or repair reduced to 2c from 4c.
+- Medic restricted to France.
+- Mechanic restricted to Germany.
 
-### Spy and Thief
-- Updated tooltip with describing Espionage mechanic on Spy.
-- Can enter Refinery to steal credits.
-- Can enter Techcenters to unlock Tech unit of your faction.
-- Spy can hijack Vehicles.
+### Spy
+- Can Disguise as enemy Infantry. Loses disguise on Attacking.
+- Can Steal enemy Vehicles, but only when not Disguised.
+- Can Enter enemy Structures, performing different functions:
+- Production: Rank bonus for newly produced units.
+- Refineries: Steals 50% of stored Credits.
+- Powerplants: Disables them causing Power outage.
+- Radar Dome: Enemy mapview gets Shrouded.
+- Tech Center: Unlocks Battle Fortress unit.
+
+### Saboteur
 - Thief renamed to Saboteur.
-- Saboteur can enter Buildings to damage them for 20% of hitpoints in addition to Thief functions. 
+- Can be deployed to turn Invisible for a limited time.
+- Can Steal enemy Vehicles, but not while Invisible. 
+- Can Enter enemy Structures, performing different functions:
+- Production: Disables the structure for 30 seconds.
+- Refineries: Steals 50% of stored Credits.
+- Powerplants: Disables them causing Power outage.
+- Radar Dome: Enemy mapview gets Shrouded.
+- Tech Center: Unlocks Behemoth Tank unit.
 
 ### Tanya
 - Is Amphibian, can traverse Water terrain and cross Rivers without a ford. 
@@ -155,13 +187,12 @@ update: To get them targetable for Eco Sabotage power, had to restore their impa
 - Cannot be crushed unless its a Mammoth Tank. 
 
 ### Sniper (NEW)
-- Made available as unique unit for Britain. Requires Tech Center to be built. Cost 900
-- Has terrainset dependant appearance displaying camouflage for theatre of war.
-- Cloaked when standing still. Can be ordered to prone, reducing its movespeed by 50% yet allowing it to move unseen.
-- Given a magazine of 10 with a reload. 
+- Made available as unique unit for Turkey. Requires Tech Center to be built. Cost 900
+- Cloaked when standing still.
+- Given a magazine of 5 with a reload. 
 
 ### Grenade Launcher (NEW)
-- Added as unique unit for France. Requires Tech Center to be built. Cost 450.
+- Added as unique unit for Belarus. Requires Tech Center to be built. Cost 400.
 - Weapon is like Grenade with longer range.
 - Always explodes on death. 
 
@@ -169,41 +200,25 @@ update: To get them targetable for Eco Sabotage power, had to restore their impa
 - Added as unique unit for Germany. Requires Tech Center to be built. Cost 400.
 - Its weaponry is similar to Jeep machinegun, with an change it strafes one cell further.
 
-### Anti-Air Soldier (NEW)
-- Added as unique unit for Spain. Requires Tech Center to be built. Cost 600.
-- Has an portable SAM launcher.
-- Cannot attack ground units.
-- Cannot fire out of Pillboxes. 
-
 ### Shotgunner (NEW)
 - Added as unique unit for Italy. Requires Service Depot to be built. Cost 225.
 - Shotgun is close range and deals good damage per shot against Infantry.
 - Moves fast.
 
 ### ATGM Soldier (NEW)
-- Added as unique unit for Greece. Requires Tech Center to be built. Cost 600.
-- Has an long ranged anti-tank rocket that explodes better than default rocket soldier.
+- Added as unique unit for Greece. Requires Tech Center to be built. Cost 550.
+- Given a targeting laser that makes target Vehicle takes 20% more damage from all Sources.
+- While keeping on the laser designated unit Rate of Fire accelerates by 10% every 4 shots, stacking up to 30% decrease in reload.
 - Cannot attack air units.
 - Moves slow. 
 
-### Commando (NEW)
-- Added as unique unit for Turkey. Requires Tech Center to be built. Cost 1000.
-- No build-limit on how many you can train.
-- Is armed with same weapon as Rifle Infantry.
-- Can C4 buildings.
-- Cloaked when standing still. Can be ordered to prone, reducing its movespeed by 50% yet allowing it to move unseen. 
-
 ### Shock Trooper
 - Requires Tech Center.
-- Changed weaponry to not fire from within Pillboxes, added hint about it into tooltip.
 - Can charge up unpowered Tesla Coils.
 - Cost increased to 475.
-- Health increased to 7000 from 5000. 
+- Health increased to 70 from 50. 
 
-### Bomb Dog (NEW)
-- Added as unique unit for Ukraine. Requires Service Depot to be built. Cost 625.
-- Explodes on death, leaps to Vehicles.
-- Moves slower than regular dog. 
+### TODO continue editing here
 
 ### Chemical Trooper (NEW)
 - Added as unique unit for Belarus. Requires Tech Center to be built. Cost 700.
